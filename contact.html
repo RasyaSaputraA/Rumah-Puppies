@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Rumah Puppies &amp; Pets</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Hubungi Kami</h1>
+      <p>Punya pertanyaan soal ketersediaan ras, jadwal kunjungan, atau ingin langsung adopsi? Kirim pesan dan langsung terhubung ke WhatsApp kami.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div>
+        <h2 style="margin-bottom:18px;">Informasi Kontak</h2>
+        <div class="contact-info-list">
+          <div class="contact-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <h4>WhatsApp Resmi (Order &amp; Konsultasi)</h4>
+              <p>0856 0002 7984</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fa-regular fa-clock"></i>
+            <div>
+              <h4>Jam Operasional</h4>
+              <p>Senin – Minggu, 09.00 – 20.00 WIB</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <h4>Alamat Galeri</h4>
+              <p>Jl. Raya Pet Lovers No. 88, Indonesia</p>
+            </div>
+          </div>
+        </div>
+
+        <iframe
+          title="Lokasi Rumah Puppies"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3954.8!2d110.8!3d-7.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMzYnMDAuMCJTIDExMMKwNDgnMDAuMCJF!5e0!3m2!1sid!2sid!4v1700000000000"
+          width="100%"
+          height="210"
+          style="border:1.5px solid #D4C2A5;border-radius:14px;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="contact-form">
+        <h2 style="margin-bottom:6px;">Kirim Pesan Cepat ke WhatsApp</h2>
+        <p style="font-size:0.9rem;color:#6C5D53;margin-bottom:20px;">Isi form di bawah ini, lalu pesanmu akan otomatis terbuka di WhatsApp kami.</p>
+
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="c-name">Nama Lengkap</label>
+            <input type="text" id="c-name" placeholder="Masukkan nama kamu" required>
+          </div>
+          <div class="form-group">
+            <label for="c-phone">Nomor WhatsApp</label>
+            <input type="tel" id="c-phone" placeholder="Contoh: 0812xxxx" required>
+          </div>
+          <div class="form-group">
+            <label for="c-topic">Topik / Keperluan</label>
+            <select id="c-topic">
+              <option value="Adopsi Anak Anjing">Adopsi Anak Anjing</option>
+              <option value="Booking Grooming / Pet Hotel">Booking Grooming / Pet Hotel</option>
+              <option value="Jadwal Kunjungan ke Lokasi">Jadwal Kunjungan ke Lokasi</option>
+              <option value="Konsultasi Pemilihan Ras">Konsultasi Pemilihan Ras</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="c-message">Pesan / Ras yang Diminati</label>
+            <textarea id="c-message" rows="4" placeholder="Tulis ras anjing yang dicari atau pertanyaanmu..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-wa" style="width:100%;">
+            <i class="fa-brands fa-whatsapp"></i> Kirim Pesan via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
