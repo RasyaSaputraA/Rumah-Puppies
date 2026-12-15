@@ -3,29 +3,596 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us — Rumah Puppies &amp; Pets</title>
+  <title>Contact Us &amp; Keluhan Retur — Rumah Puppies &amp; Pets</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ===== SHORTCUT BANNER ===== */
+    .banner-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-banner-light {
+      background: var(--yellow);
+      color: var(--brown-dark);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-banner-light:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ===== GOOGLE-FORM STYLE WRAPPER ===== */
+    .gform-container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .gform-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(59, 39, 24, 0.05);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .gform-card:focus-within {
+      border-color: var(--brown-dark);
+      box-shadow: 0 6px 18px rgba(59, 39, 24, 0.1);
+    }
+
+    .gform-header-card {
+      border-top: 10px solid var(--brown-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gform-header-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 5px;
+      background: var(--yellow);
+    }
+
+    .gform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    .gform-header-card h2 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .gform-header-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .gform-required-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #EFE5D4;
+      font-size: 0.82rem;
+      color: #D93025;
+      font-weight: 600;
+    }
+
+    .gform-question-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .gform-question-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .req-star {
+      color: #D93025;
+      margin-left: 3px;
+    }
+
+    /* Radio & Checkbox ala Google Form */
+    .gform-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gform-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 13px;
+      border: 1px solid #EFE5D4;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      background: #FFFDF9;
+      transition: all 0.2s;
+    }
+
+    .gform-option:hover {
+      background: var(--cream);
+      border-color: var(--brown-soft);
+    }
+
+    .gform-option input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brown-dark);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .gform-option span strong {
+      display: block;
+      color: var(--brown-dark);
+      font-size: 0.92rem;
+    }
+
+    .gform-option span small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Input Garis Bawah / Rapi ala Google Form */
+    .gform-input,
+    .gform-select,
+    .gform-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .gform-input:focus,
+    .gform-select:focus,
+    .gform-textarea:focus {
+      border-color: var(--brown-dark);
+    }
+
+    /* Upload File Box */
+    .upload-zone {
+      border: 2px dashed var(--border-warm);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      background: #FFFDF7;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--brown-dark);
+      background: var(--cream);
+    }
+
+    .upload-zone i {
+      font-size: 1.8rem;
+      color: var(--brown-mid);
+      margin-bottom: 8px;
+    }
+
+    .upload-preview {
+      margin-top: 14px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      background: var(--cream);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      text-align: left;
+    }
+
+    .upload-preview img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-warm);
+    }
+
+    /* Footer Tombol Form */
+    .gform-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .btn-clear-form {
+      background: none;
+      border: none;
+      color: var(--brown-mid);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .btn-clear-form:hover {
+      background: rgba(59, 39, 24, 0.08);
+      color: var(--brown-dark);
+    }
+
+    /* Layar Sukses ala Google Form */
+    .gform-success {
+      display: none;
+    }
+
+    .ticket-box {
+      background: var(--cream);
+      border: 1.5px dashed var(--brown-dark);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .ticket-code {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: var(--brown-dark);
+      letter-spacing: 1px;
+    }
+
+    .ticket-summary {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      display: grid;
+      gap: 5px;
+    }
+
+    /* Riwayat Tiket Tersimpan */
+    .history-wrap {
+      margin-top: 28px;
+    }
+
+    .history-item {
+      background: var(--white);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 50px;
+      border: 1px solid #FDE68A;
+    }
+
+    @media (max-width: 780px) {
+      .gform-card {
+        padding: 18px;
+      }
+    }
+  </style>
 </head>
 <body>
   <div id="navbar-placeholder"></div>
 
   <section class="page-banner">
     <div class="container">
-      <h1>Hubungi Kami</h1>
-      <p>Punya pertanyaan soal ketersediaan ras, jadwal kunjungan, atau ingin langsung adopsi? Kirim pesan dan langsung terhubung ke WhatsApp kami.</p>
+      <h1>Hubungi Kami &amp; Layanan Purna Jual</h1>
+      <p>Punya pertanyaan seputar adopsi, jadwal kunjungan, atau ingin mengajukan keluhan &amp; garansi retur? Kami siap membantu dengan cepat dan transparan.</p>
+      <div class="banner-actions">
+        <a href="#form-keluhan-retur" class="btn-banner-light">
+          <i class="fa-solid fa-file-pen"></i> Isi Formulir Keluhan &amp; Retur
+        </a>
+      </div>
     </div>
   </section>
 
+  <!-- BAGIAN 1: FORMULIR KELUHAN & RETUR ALA GOOGLE FORM -->
+  <section class="section section-cream" id="form-keluhan-retur">
+    <div class="container">
+      <div class="gform-container">
+
+        <!-- KARTU JUDUL FORM -->
+        <div class="gform-card gform-header-card">
+          <span class="gform-badge"><i class="fa-solid fa-shield-heart"></i> Layanan Garansi &amp; Customer Care</span>
+          <h2>Formulir Keluhan Pelanggan &amp; Pengajuan Retur</h2>
+          <p>
+            Formulir resmi <strong>Rumah Puppies &amp; Pets</strong> untuk melaporkan kendala kesehatan anakan (Garansi 7 Hari), ketidaksesuaian pesanan, kendala pengiriman Pet Cargo, maupun keluhan layanan. Tim Customer Care kami memproses setiap laporan maksimal <strong>1&times;24 jam</strong>.
+          </p>
+          <div class="gform-required-note">* Menunjukkan pertanyaan yang wajib diisi</div>
+        </div>
+
+        <!-- FORMULIR UTAMA -->
+        <form id="return-form">
+          <!-- Pertanyaan 1: Identitas & Data Transaksi -->
+          <div class="gform-card">
+            <span class="gform-question-title">1. Data Pembeli &amp; Transaksi <span class="req-star">*</span></span>
+            <p class="gform-question-sub">Masukkan data sesuai saat kamu melakukan pemesanan atau adopsi.</p>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="rf-name">Nama Lengkap Pembeli <span class="req-star">*</span></label>
+                <input type="text" id="rf-name" class="gform-input" placeholder="Jawaban Anda" required>
+              </div>
+              <div class="form-group">
+                <label for="rf-phone">Nomor WhatsApp Aktif <span class="req-star">*</span></label>
+                <input type="tel" id="rf-phone" class="gform-input" placeholder="Contoh: 0856xxxx" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="rf-date">Tanggal Adopsi / Pembelian <span class="req-star">*</span></label>
+                <input type="date" id="rf-date" class="gform-input" required>
+              </div>
+              <div class="form-group">
+                <label for="rf-product">Ras Anjing / Layanan yang Dibeli <span class="req-star">*</span></label>
+                <select id="rf-product" class="gform-select" required>
+                  <option value="">-- Pilih Ras / Layanan --</option>
+                  <optgroup label="Adopsi Anak Anjing">
+                    <option value="Golden Retriever">Golden Retriever</option>
+                    <option value="Toy / American Poodle">Toy / American Poodle</option>
+                    <option value="Pomeranian">Pomeranian</option>
+                    <option value="Welsh Corgi">Welsh Corgi</option>
+                    <option value="American Shepherd">American Shepherd</option>
+                    <option value="Beagle">Beagle</option>
+                    <option value="Shiba Inu">Shiba Inu</option>
+                    <option value="Siberian Husky">Siberian Husky</option>
+                    <option value="French Bulldog">French Bulldog</option>
+                    <option value="Maltese">Maltese</option>
+                    <option value="Samoyed">Samoyed</option>
+                    <option value="Dachshund">Dachshund</option>
+                  </optgroup>
+                  <optgroup label="Layanan Perawatan">
+                    <option value="Layanan Grooming & Spa">Layanan Grooming &amp; Spa</option>
+                    <option value="Layanan Pet Hotel & Penitipan">Layanan Pet Hotel &amp; Penitipan</option>
+                    <option value="Layanan Vaksinasi">Layanan Vaksinasi</option>
+                    <option value="Layanan Basic Puppy Training">Layanan Basic Puppy Training</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="rf-invoice">Nomor Nota / Nama Pengirim Transfer (Opsional)</label>
+              <input type="text" id="rf-invoice" class="gform-input" placeholder="Contoh: INV-2026-01 atau a.n. Budi Santoso">
+            </div>
+          </div>
+
+          <!-- Pertanyaan 2: Jenis Pengajuan (Radio Button) -->
+          <div class="gform-card">
+            <span class="gform-question-title">2. Jenis Keluhan atau Pengajuan Retur <span class="req-star">*</span></span>
+            <p class="gform-question-sub">Pilih satu kategori yang paling sesuai dengan kendala yang dialami.</p>
+
+            <div class="gform-options">
+              <label class="gform-option">
+                <input type="radio" name="rf-type" value="Klaim Garansi Kesehatan (7 Hari)" required>
+                <span>
+                  <strong>Klaim Garansi Kesehatan (7 Hari)</strong>
+                  <small>Anakan sakit, lemas, atau muncul gejala kesehatan dalam masa garansi 7 hari.</small>
+                </span>
+              </label>
+              <label class="gform-option">
+                <input type="radio" name="rf-type" value="Pengajuan Retur / Tukar Anakan">
+                <span>
+                  <strong>Pengajuan Retur / Tukar Anakan</strong>
+                  <small>Ras, jenis kelamin, atau kondisi anakan tidak sesuai dengan kesepakatan awal.</small>
+                </span>
+              </label>
+              <label class="gform-option">
+                <input type="radio" name="rf-type" value="Keluhan Pengiriman / COD / Pet Cargo">
+                <span>
+                  <strong>Keluhan Pengiriman / COD / Pet Cargo</strong>
+                  <small>Pengiriman terlambat, kendala kurir, atau kelengkapan (buku vaksin/pakan) tertinggal.</small>
+                </span>
+              </label>
+              <label class="gform-option">
+                <input type="radio" name="rf-type" value="Keluhan Layanan (Grooming / Pet Hotel / Training)">
+                <span>
+                  <strong>Keluhan Layanan (Grooming / Pet Hotel / Training)</strong>
+                  <small>Hasil perawatan atau fasilitas penitipan tidak sesuai ekspektasi.</small>
+                </span>
+              </label>
+              <label class="gform-option">
+                <input type="radio" name="rf-type" value="Pengajuan Refund (Pengembalian Dana)">
+                <span>
+                  <strong>Pengajuan Refund (Pengembalian Dana)</strong>
+                  <small>Pembatalan pesanan atau pengembalian dana sesuai syarat &amp; ketentuan.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pertanyaan 3: Detail Kendala (Checkboxes) -->
+          <div class="gform-card">
+            <span class="gform-question-title">3. Kendala Spesifik yang Ditemukan (Boleh pilih lebih dari satu)</span>
+            <p class="gform-question-sub">Centang poin yang terjadi agar tim kami langsung menyiapkan penanganannya.</p>
+
+            <div class="gform-options">
+              <label class="gform-option">
+                <input type="checkbox" name="rf-issue" value="Anakan lemas / tidak nafsu makan">
+                <span>Anakan terlihat lemas, muntah, diare, atau tidak nafsu makan</span>
+              </label>
+              <label class="gform-option">
+                <input type="checkbox" name="rf-issue" value="Fisik / warna bulu / kelamin tidak sesuai">
+                <span>Fisik, warna bulu, atau jenis kelamin berbeda dari foto/video yang disepakati</span>
+              </label>
+              <label class="gform-option">
+                <input type="checkbox" name="rf-issue" value="Buku vaksin / sample pakan tidak lengkap">
+                <span>Buku vaksin resmi atau bonus sample pakan tidak terbawa</span>
+              </label>
+              <label class="gform-option">
+                <input type="checkbox" name="rf-issue" value="Keterlambatan pengiriman / jadwal COD">
+                <span>Keterlambatan jadwal pengiriman Pet Cargo atau COD</span>
+              </label>
+              <label class="gform-option">
+                <input type="checkbox" name="rf-issue" value="Pelayanan staf kurang memuaskan">
+                <span>Pelayanan admin atau staf di lokasi kurang memuaskan</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pertanyaan 4: Kronologi & Solusi -->
+          <div class="gform-card">
+            <span class="gform-question-title">4. Uraian Kronologi &amp; Solusi yang Diharapkan <span class="req-star">*</span></span>
+            <p class="gform-question-sub">Ceritakan kronologi singkat kejadian agar kami bisa memproses tanpa banyak tanya.</p>
+
+            <div class="form-group">
+              <label for="rf-desc">Kronologi / Alasan Keluhan &amp; Retur <span class="req-star">*</span></label>
+              <textarea id="rf-desc" class="gform-textarea" rows="4" placeholder="Tuliskan detail kejadian, kondisi anakan saat diterima, dll..." required></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="rf-solution">Solusi yang Diharapkan <span class="req-star">*</span></label>
+              <select id="rf-solution" class="gform-select" required>
+                <option value="">-- Pilih Solusi yang Diinginkan --</option>
+                <option value="Penanganan & Biaya Dokter Ditanggung Garansi Toko">Penanganan &amp; Perawatan Kesehatan (Garansi Toko)</option>
+                <option value="Retur / Tukar dengan Anakan Lain">Retur / Tukar dengan Anakan Pengganti</option>
+                <option value="Pengembalian Dana (Refund)">Pengembalian Dana (Refund)</option>
+                <option value="Kirim Ulang Kelengkapan (Buku Vaksin / Pakan)">Kirim Ulang Kelengkapan (Buku Vaksin / Bonus Pakan)</option>
+                <option value="Perbaikan Layanan / Kompensasi Voucher">Perbaikan Layanan / Kompensasi</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Pertanyaan 5: Upload Bukti Foto -->
+          <div class="gform-card">
+            <span class="gform-question-title">5. Unggah Bukti Foto (Opsional, sangat disarankan)</span>
+            <p class="gform-question-sub">Lampirkan foto kondisi anakan, nota/bukti transfer, atau foto kemasan saat diterima.</p>
+
+            <label class="upload-zone" for="rf-photo" style="display:block;">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <div style="font-weight:700;color:var(--brown-dark);">Klik untuk Pilih Foto Bukti</div>
+              <small style="color:var(--text-muted);">Format JPG, PNG, atau WEBP (maks. 5 MB)</small>
+              <input type="file" id="rf-photo" accept="image/*" style="display:none;">
+            </label>
+
+            <div class="upload-preview" id="upload-preview">
+              <img id="upload-preview-img" src="" alt="Preview Bukti">
+              <div style="flex:1;">
+                <strong id="upload-preview-name" style="display:block;font-size:0.88rem;color:var(--brown-dark);"></strong>
+                <small style="color:#16A34A;font-weight:600;"><i class="fa-solid fa-check-circle"></i> Foto siap dilampirkan</small>
+              </div>
+              <button type="button" class="btn-clear-form" onclick="clearPhotoPreview()" title="Hapus foto">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Persetujuan & Tombol Submit -->
+          <div class="gform-card">
+            <label class="gform-option" style="border:none;padding:0;background:transparent;">
+              <input type="checkbox" id="rf-agree" required>
+              <span style="font-size:0.88rem;color:var(--text-muted);">
+                Saya menyatakan data dan kronologi di atas benar adanya, serta bersedia mengikuti prosedur verifikasi garansi/retur <strong>Rumah Puppies &amp; Pets</strong>. <span class="req-star">*</span>
+              </span>
+            </label>
+
+            <div class="gform-footer-bar">
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> Kirim Pengajuan Keluhan / Retur
+              </button>
+              <button type="button" class="btn-clear-form" onclick="resetReturnForm()">
+                Kosongkan formulir
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- LAYAR KONFIRMASI SUKSES ALA GOOGLE FORM -->
+        <div class="gform-card gform-header-card gform-success" id="return-success-card">
+          <span class="gform-badge" style="background:#DCFCE7;color:#166534;">
+            <i class="fa-solid fa-circle-check"></i> Laporan Berhasil Dicatat
+          </span>
+          <h2>Terima kasih, pengajuanmu telah diterima!</h2>
+          <p>Simpan kode tiket di bawah ini. Untuk penanganan lebih cepat (terutama jika melampirkan foto/video bukti), klik tombol WhatsApp Customer Care di bawah.</p>
+
+          <div class="ticket-box">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--brown-soft);text-transform:uppercase;">Nomor Tiket Keluhan / Retur</div>
+            <div class="ticket-code" id="res-ticket-code">RPP-RET-0000</div>
+            <div class="ticket-summary" id="res-ticket-summary"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+            <a href="#" target="_blank" id="res-wa-link" class="btn btn-wa">
+              <i class="fa-brands fa-whatsapp"></i> Konfirmasi &amp; Kirim Bukti Foto ke WA CS
+            </a>
+            <button type="button" class="btn btn-outline" onclick="showReturnFormAgain()">
+              Kirim tanggapan lain
+            </button>
+          </div>
+        </div>
+
+        <!-- RIWAYAT TIKET KELUHAN YANG PERNAH DIKIRIM -->
+        <div class="history-wrap" id="ticket-history-section" style="display:none;">
+          <h3 style="font-size:1.15rem;margin-bottom:12px;">
+            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pengajuan Keluhan / Retur Kamu
+          </h3>
+          <div id="ticket-history-list"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN 2: INFORMASI KONTAK, MAPS & PESAN UMUM -->
   <section class="section">
     <div class="container contact-grid">
       <div>
-        <h2 style="margin-bottom:18px;">Informasi Kontak</h2>
+        <h2 style="margin-bottom:18px;">Informasi Kontak &amp; Lokasi</h2>
         <div class="contact-info-list">
           <div class="contact-item">
             <i class="fa-brands fa-whatsapp"></i>
             <div>
-              <h4>WhatsApp Resmi (Order &amp; Konsultasi)</h4>
+              <h4>WhatsApp Resmi (Order &amp; Customer Care)</h4>
               <p>0856 0002 7984</p>
             </div>
           </div>
@@ -57,8 +624,8 @@
       </div>
 
       <div class="contact-form">
-        <h2 style="margin-bottom:6px;">Kirim Pesan Cepat ke WhatsApp</h2>
-        <p style="font-size:0.9rem;color:#6C5D53;margin-bottom:20px;">Isi form di bawah ini, lalu pesanmu akan otomatis terbuka di WhatsApp kami.</p>
+        <h2 style="margin-bottom:6px;">Pertanyaan Umum / Kunjungan</h2>
+        <p style="font-size:0.9rem;color:#6C5D53;margin-bottom:20px;">Untuk tanya jadwal kunjungan, stok ras, atau kerja sama, isi form singkat ini.</p>
 
         <form id="contact-form">
           <div class="form-group">
@@ -94,5 +661,160 @@
 
   <script src="js/data.js"></script>
   <script src="js/script.js"></script>
+  <script>
+    const TICKET_STORAGE_KEY = "rp_return_tickets_v1";
+    let uploadedPhotoName = "Tidak ada lampiran";
+
+    // Preview upload foto bukti
+    const photoInput = document.getElementById("rf-photo");
+    if (photoInput) {
+      photoInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        uploadedPhotoName = file.name;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.getElementById("upload-preview-img").src = ev.target.result;
+          document.getElementById("upload-preview-name").textContent = file.name;
+          document.getElementById("upload-preview").style.display = "flex";
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clearPhotoPreview() {
+      if (photoInput) photoInput.value = "";
+      uploadedPhotoName = "Tidak ada lampiran";
+      document.getElementById("upload-preview").style.display = "none";
+    }
+
+    function resetReturnForm() {
+      document.getElementById("return-form").reset();
+      clearPhotoPreview();
+    }
+
+    function showReturnFormAgain() {
+      resetReturnForm();
+      document.getElementById("return-success-card").style.display = "none";
+      document.getElementById("return-form").style.display = "block";
+      document.getElementById("form-keluhan-retur").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function getSavedTickets() {
+      try {
+        return JSON.parse(localStorage.getItem(TICKET_STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderTicketHistory() {
+      const tickets = getSavedTickets();
+      const section = document.getElementById("ticket-history-section");
+      const list = document.getElementById("ticket-history-list");
+      if (!section || !list) return;
+
+      if (tickets.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      list.innerHTML = tickets
+        .slice(0, 5)
+        .map(
+          (t) => `
+          <div class="history-item">
+            <div>
+              <strong style="color:var(--brown-dark);">${t.code}</strong>
+              <span style="font-size:0.84rem;color:var(--text-muted);margin-left:6px;">(${t.submittedAt})</span>
+              <div style="font-size:0.86rem;margin-top:3px;">
+                ${t.type} &bull; <strong>${t.product}</strong>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Solusi diminta: ${t.solution}</div>
+            </div>
+            <span class="status-pill"><i class="fa-regular fa-clock"></i> Menunggu Verifikasi CS</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // Submit Formulir Keluhan & Retur
+    const returnForm = document.getElementById("return-form");
+    if (returnForm) {
+      returnForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("rf-name").value.trim();
+        const phone = document.getElementById("rf-phone").value.trim();
+        const buyDate = document.getElementById("rf-date").value;
+        const product = document.getElementById("rf-product").value;
+        const invoice = document.getElementById("rf-invoice").value.trim() || "-";
+        const typeEl = document.querySelector('input[name="rf-type"]:checked');
+        const type = typeEl ? typeEl.value : "-";
+        const checkedIssues = Array.from(document.querySelectorAll('input[name="rf-issue"]:checked')).map(
+          (el) => el.value
+        );
+        const issuesText = checkedIssues.length > 0 ? checkedIssues.join(", ") : "-";
+        const desc = document.getElementById("rf-desc").value.trim();
+        const solution = document.getElementById("rf-solution").value;
+
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        const ticketCode = `RPP-RET-${randomNum}`;
+        const submittedAt = new Date().toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        // Simpan ke riwayat browser
+        const tickets = getSavedTickets();
+        tickets.unshift({ code: ticketCode, name, product, type, solution, submittedAt });
+        localStorage.setItem(TICKET_STORAGE_KEY, JSON.stringify(tickets));
+
+        // Format pesan WhatsApp CS lengkap
+        const waMsg =
+          `*LAPORAN KELUHAN & PENGAJUAN RETUR — RUMAH PUPPIES & PETS*\n` +
+          `No. Tiket: *${ticketCode}*\n` +
+          `------------------------------------\n` +
+          `• Nama Pembeli: ${name}\n` +
+          `• No. WA: ${phone}\n` +
+          `• Tanggal Pembelian: ${buyDate}\n` +
+          `• Produk/Layanan: ${product}\n` +
+          `• No. Nota/Transfer: ${invoice}\n` +
+          `• Jenis Pengajuan: ${type}\n` +
+          `• Kendala Spesifik: ${issuesText}\n` +
+          `• Kronologi: ${desc}\n` +
+          `• Solusi Diharapkan: ${solution}\n` +
+          `• Lampiran Foto: ${uploadedPhotoName}\n` +
+          `------------------------------------\n` +
+          `Mohon bantuannya untuk verifikasi tiket ini ya, Admin.`;
+
+        // Tampilkan layar konfirmasi ala Google Form
+        document.getElementById("res-ticket-code").textContent = ticketCode;
+        document.getElementById("res-ticket-summary").innerHTML = `
+          <div><strong>Pembeli:</strong> ${name} (${phone})</div>
+          <div><strong>Produk/Layanan:</strong> ${product} (Tgl beli: ${buyDate})</div>
+          <div><strong>Jenis Pengajuan:</strong> ${type}</div>
+          <div><strong>Solusi Diminta:</strong> ${solution}</div>
+          <div><strong>Bukti Foto:</strong> ${uploadedPhotoName}</div>
+        `;
+        document.getElementById("res-wa-link").href = getWALink(waMsg);
+
+        returnForm.style.display = "none";
+        document.getElementById("return-success-card").style.display = "block";
+        renderTicketHistory();
+        if (typeof showToast === "function") {
+          showToast(`Tiket ${ticketCode} berhasil dibuat!`);
+        }
+        document.getElementById("form-keluhan-retur").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", renderTicketHistory);
+  </script>
 </body>
 </html>
