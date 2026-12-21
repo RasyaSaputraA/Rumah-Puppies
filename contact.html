@@ -3,318 +3,561 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us &amp; Keluhan Retur — Rumah Puppies &amp; Pets</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <title>Contact Us &amp; Pusat Keluhan — Rumah Puppies &amp; Pets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* ===== SHORTCUT BANNER ===== */
-    .banner-actions {
-      margin-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
+    /* ===== HEADER & CONTACT INFO ===== */
+    .contact-hero {
+      background: linear-gradient(135deg, #FEF9E1 0%, #F7E8C3 100%);
+      padding: 54px 0 42px;
+      border-bottom: 1.5px solid #E5D7C1;
+      text-align: center;
     }
-
-    .btn-banner-light {
-      background: var(--yellow);
-      color: var(--brown-dark);
-      padding: 10px 20px;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.9rem;
+    .contact-hero .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.2s, background 0.2s;
+      background: #3B2718;
+      color: #F4C430;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
-
-    .btn-banner-light:hover {
-      background: var(--yellow-hover);
-      transform: translateY(-2px);
+    .contact-hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      color: #3B2718;
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      margin-bottom: 10px;
     }
-
-    /* ===== GOOGLE-FORM STYLE WRAPPER ===== */
-    .gform-container {
-      max-width: 760px;
+    .contact-hero p {
+      max-width: 680px;
       margin: 0 auto;
+      color: #5A4A40;
+      font-size: 0.98rem;
     }
 
-    .gform-card {
-      background: var(--white);
-      border: 1.5px solid var(--border-warm);
-      border-radius: 14px;
-      padding: 24px 26px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(59, 39, 24, 0.05);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .gform-card:focus-within {
-      border-color: var(--brown-dark);
-      box-shadow: 0 6px 18px rgba(59, 39, 24, 0.1);
-    }
-
-    .gform-header-card {
-      border-top: 10px solid var(--brown-dark);
+    .contact-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin: -22px auto 34px;
       position: relative;
-      overflow: hidden;
+      z-index: 2;
+    }
+    .quick-info-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5D7C1;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(59, 39, 24, 0.06);
+    }
+    .quick-info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #FEF9E1;
+      color: #3B2718;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      border: 1px solid #E8DEC8;
+    }
+    .quick-info-card h4 {
+      font-family: 'Fredoka', sans-serif;
+      color: #3B2718;
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+    .quick-info-card p {
+      font-size: 0.85rem;
+      color: #6C5D53;
+      margin: 0;
+      line-height: 1.45;
     }
 
-    .gform-header-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 38%;
-      height: 5px;
-      background: var(--yellow);
+    /* ===== TAB SWITCHER ===== */
+    .contact-tabs-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .contact-tab-btn {
+      background: #FFFDF7;
+      border: 2px solid #D4C2A5;
+      color: #5A3E2B;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.2s ease;
+    }
+    .contact-tab-btn:hover {
+      border-color: #3B2718;
+      background: #FEF9E1;
+    }
+    .contact-tab-btn.active {
+      background: #3B2718;
+      border-color: #3B2718;
+      color: #F4C430;
+      box-shadow: 0 8px 18px rgba(59, 39, 24, 0.18);
+    }
+    .contact-panel {
+      display: none;
+    }
+    .contact-panel.active {
+      display: block;
     }
 
+    /* ===== GOOGLE-FORM STYLE COMPLAINT WRAPPER ===== */
+    .gform-shell {
+      max-width: 860px;
+      margin: 0 auto 50px;
+    }
+    .gform-banner {
+      background: #FFFFFF;
+      border: 1.5px solid #E5D7C1;
+      border-top: 10px solid #3B2718;
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(59, 39, 24, 0.05);
+    }
+    .gform-banner h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: #3B2718;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .gform-banner p {
+      color: #5A4A40;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .gform-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .gform-badge {
+      background: #FEF9E1;
+      border: 1px solid #D4C2A5;
+      color: #3B2718;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #FEF3C7;
-      color: #92400E;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 50px;
-      margin-bottom: 10px;
     }
 
-    .gform-header-card h2 {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
+    .gform-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5D7C1;
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(59, 39, 24, 0.04);
+      transition: border-color 0.2s ease;
     }
-
-    .gform-header-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
+    .gform-card:focus-within {
+      border-color: #3B2718;
     }
-
-    .gform-required-note {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #EFE5D4;
-      font-size: 0.82rem;
-      color: #D93025;
-      font-weight: 600;
+    .gform-card.has-error {
+      border-color: #DC2626;
+      background: #FFF9F9;
     }
-
-    .gform-question-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--brown-dark);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .gform-question-sub {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .req-star {
-      color: #D93025;
-      margin-left: 3px;
-    }
-
-    /* Radio & Checkbox ala Google Form */
-    .gform-options {
+    .gform-step-title {
+      font-family: 'Fredoka', sans-serif;
+      color: #3B2718;
+      font-size: 1.12rem;
+      margin-bottom: 4px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
-
-    .gform-option {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 10px 13px;
-      border: 1px solid #EFE5D4;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      background: #FFFDF9;
-      transition: all 0.2s;
-    }
-
-    .gform-option:hover {
-      background: var(--cream);
-      border-color: var(--brown-soft);
-    }
-
-    .gform-option input {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--brown-dark);
-      cursor: pointer;
+    .gform-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #F4C430;
+      color: #3B2718;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
       flex-shrink: 0;
     }
-
-    .gform-option span strong {
-      display: block;
-      color: var(--brown-dark);
-      font-size: 0.92rem;
+    .gform-step-sub {
+      font-size: 0.85rem;
+      color: #6C5D53;
+      margin-bottom: 16px;
+    }
+    .req-star {
+      color: #DC2626;
+      font-weight: 800;
     }
 
-    .gform-option span small {
-      color: var(--text-muted);
-      font-size: 0.8rem;
+    /* ===== VISUAL BREED PICKER (FOTO ANJING) ===== */
+    .breed-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-
-    /* Input Garis Bawah / Rapi ala Google Form */
-    .gform-input,
-    .gform-select,
-    .gform-textarea {
+    .breed-search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+    }
+    .breed-search-box i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8A6B52;
+      font-size: 0.9rem;
+    }
+    .breed-search-box input {
       width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--border-warm);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: var(--white);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .gform-input:focus,
-    .gform-select:focus,
-    .gform-textarea:focus {
-      border-color: var(--brown-dark);
-    }
-
-    /* Upload File Box */
-    .upload-zone {
-      border: 2px dashed var(--border-warm);
+      padding: 10px 14px 10px 38px;
+      border: 1.5px solid #D4C2A5;
       border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #FFFDF7;
+      color: #251911;
+    }
+    .breed-search-box input:focus {
+      outline: none;
+      border-color: #3B2718;
+      background: #FFFFFF;
+    }
+    .breed-count-info {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6C5D53;
+      background: #F7F2E8;
+      padding: 6px 12px;
+      border-radius: 50px;
+    }
+
+    .breed-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+    }
+    .breed-option-card {
+      position: relative;
+      background: #FFFDF7;
+      border: 2px solid #E5D7C1;
+      border-radius: 14px;
+      padding: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .breed-option-card:hover {
+      border-color: #8A6B52;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(59, 39, 24, 0.08);
+    }
+    .breed-option-card.selected {
+      border-color: #3B2718;
+      background: #FEF9E1;
+      box-shadow: 0 0 0 3px rgba(244, 196, 48, 0.55), 0 8px 18px rgba(59, 39, 24, 0.14);
+      transform: translateY(-2px);
+    }
+    .breed-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F3EAD8;
+      position: relative;
+    }
+    .breed-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    .breed-option-card:hover .breed-thumb-wrap img {
+      transform: scale(1.07);
+    }
+    .breed-other-icon {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #FEF9E1, #F4DFB0);
+      color: #5A3E2B;
+      font-size: 2rem;
+    }
+    .breed-check-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #D4C2A5;
+      color: transparent;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      z-index: 2;
+      transition: all 0.2s ease;
+    }
+    .breed-option-card.selected .breed-check-badge {
+      background: #F4C430;
+      border-color: #3B2718;
+      color: #3B2718;
+      transform: scale(1.08);
+    }
+    .breed-option-name {
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: #3B2718;
+      line-height: 1.25;
+      padding: 0 2px 2px;
+    }
+    .breed-selected-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #FEF9E1;
+      border: 1.5px solid #3B2718;
+      border-radius: 12px;
+      align-items: center;
+      gap: 12px;
+    }
+    .breed-selected-banner.show {
+      display: flex;
+    }
+    .breed-selected-banner img {
+      width: 52px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #D4C2A5;
+      flex-shrink: 0;
+    }
+    .breed-error-msg {
+      display: none;
+      color: #DC2626;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .breed-error-msg.show {
+      display: block;
+    }
+
+    /* ===== RADIO & CHOICE PILLS ===== */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .choice-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid #D4C2A5;
+      border-radius: 12px;
+      background: #FFFDF7;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #3B2718;
+      transition: all 0.18s ease;
+    }
+    .choice-option:hover {
+      border-color: #3B2718;
+      background: #FEF9E1;
+    }
+    .choice-option input {
+      accent-color: #3B2718;
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    /* ===== UPLOAD BUKTI ===== */
+    .evidence-upload-zone {
+      border: 2px dashed #C7B293;
+      border-radius: 14px;
       padding: 20px;
       text-align: center;
       background: #FFFDF7;
       cursor: pointer;
-      transition: all 0.2s;
+      display: block;
+      transition: all 0.2s ease;
     }
-
-    .upload-zone:hover {
-      border-color: var(--brown-dark);
-      background: var(--cream);
+    .evidence-upload-zone:hover {
+      border-color: #3B2718;
+      background: #FEF9E1;
     }
-
-    .upload-zone i {
-      font-size: 1.8rem;
-      color: var(--brown-mid);
-      margin-bottom: 8px;
-    }
-
-    .upload-preview {
-      margin-top: 14px;
+    .evidence-preview {
       display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid #E5D7C1;
+      border-radius: 12px;
       align-items: center;
-      gap: 14px;
-      background: var(--cream);
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-warm);
+      gap: 12px;
       text-align: left;
     }
-
-    .upload-preview img {
-      width: 72px;
-      height: 72px;
+    .evidence-preview.show {
+      display: flex;
+    }
+    .evidence-preview img {
+      width: 64px;
+      height: 64px;
       object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      border: 1px solid #D4C2A5;
     }
 
-    /* Footer Tombol Form */
-    .gform-footer-bar {
+    /* ===== TICKET RESULT CARD ===== */
+    .ticket-result-card {
+      display: none;
+      background: #FFFFFF;
+      border: 2px solid #16A34A;
+      border-radius: 18px;
+      padding: 28px;
+      margin-top: 18px;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.12);
+    }
+    .ticket-result-card.show {
+      display: block;
+    }
+    .ticket-top-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed #D4C2A5;
+      margin-bottom: 16px;
+    }
+    .ticket-code-pill {
+      background: #FEF9E1;
+      border: 1.5px solid #3B2718;
+      color: #3B2718;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+    .ticket-dog-row {
+      display: flex;
       align-items: center;
       gap: 14px;
-      margin-top: 18px;
-    }
-
-    .btn-clear-form {
-      background: none;
-      border: none;
-      color: var(--brown-mid);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      font-family: inherit;
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
-
-    .btn-clear-form:hover {
-      background: rgba(59, 39, 24, 0.08);
-      color: var(--brown-dark);
-    }
-
-    /* Layar Sukses ala Google Form */
-    .gform-success {
-      display: none;
-    }
-
-    .ticket-box {
-      background: var(--cream);
-      border: 1.5px dashed var(--brown-dark);
+      background: #FFFDF7;
+      border: 1px solid #E5D7C1;
       border-radius: 12px;
-      padding: 16px;
-      margin: 16px 0;
+      padding: 12px;
+      margin-bottom: 16px;
     }
-
-    .ticket-code {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.45rem;
-      color: var(--brown-dark);
-      letter-spacing: 1px;
+    .ticket-dog-row img {
+      width: 72px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #D4C2A5;
     }
-
-    .ticket-summary {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--text-dark);
+    .ticket-meta-grid {
       display: grid;
-      gap: 5px;
-    }
-
-    /* Riwayat Tiket Tersimpan */
-    .history-wrap {
-      margin-top: 28px;
-    }
-
-    .history-item {
-      background: var(--white);
-      border: 1px solid var(--border-warm);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
     }
-
-    .status-pill {
-      background: #FEF3C7;
-      color: #92400E;
+    .ticket-meta-item {
+      background: #F9F6F0;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .ticket-meta-item small {
+      display: block;
+      color: #6C5D53;
       font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 50px;
-      border: 1px solid #FDE68A;
+      margin-bottom: 2px;
+    }
+    .ticket-meta-item strong {
+      color: #3B2718;
     }
 
-    @media (max-width: 780px) {
-      .gform-card {
+    /* ===== GENERAL CONTACT + MAPS ===== */
+    .general-contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      max-width: 1020px;
+      margin: 0 auto 54px;
+      align-items: start;
+    }
+    .contact-card-box {
+      background: #FFFFFF;
+      border: 1.5px solid #E5D7C1;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 8px 20px rgba(59, 39, 24, 0.05);
+    }
+    .contact-card-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: #3B2718;
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+    .map-frame {
+      width: 100%;
+      height: 290px;
+      border: 1.5px solid #E5D7C1;
+      border-radius: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .general-contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .breed-visual-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gform-banner, .gform-card {
         padding: 18px;
       }
     }
@@ -323,498 +566,581 @@
 <body>
   <div id="navbar-placeholder"></div>
 
-  <section class="page-banner">
+  <!-- HERO -->
+  <section class="contact-hero">
     <div class="container">
-      <h1>Hubungi Kami &amp; Layanan Purna Jual</h1>
-      <p>Punya pertanyaan seputar adopsi, jadwal kunjungan, atau ingin mengajukan keluhan &amp; garansi retur? Kami siap membantu dengan cepat dan transparan.</p>
-      <div class="banner-actions">
-        <a href="#form-keluhan-retur" class="btn-banner-light">
-          <i class="fa-solid fa-file-pen"></i> Isi Formulir Keluhan &amp; Retur
-        </a>
-      </div>
+      <span class="hero-pill"><i class="fa-solid fa-headset"></i> Layanan Pelanggan &amp; Garansi Adopsi</span>
+      <h1>Hubungi Kami &amp; Pusat Keluhan</h1>
+      <p>Ada pertanyaan soal adopsi, jadwal kunjungan, atau ingin mengajukan klaim garansi kesehatan 7 hari &amp; retur? Pilih layanan di bawah agar tim kami bisa menindaklanjuti lebih cepat.</p>
     </div>
   </section>
 
-  <!-- BAGIAN 1: FORMULIR KELUHAN & RETUR ALA GOOGLE FORM -->
-  <section class="section section-cream" id="form-keluhan-retur">
-    <div class="container">
-      <div class="gform-container">
+  <!-- INFO CARDS -->
+  <main class="container">
+    <div class="contact-quick-grid">
+      <div class="quick-info-card">
+        <div class="quick-info-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div>
+          <h4>WhatsApp Admin</h4>
+          <p>Respon cepat setiap hari pukul 09.00 – 20.00 WIB untuk adopsi &amp; klaim.</p>
+        </div>
+      </div>
+      <div class="quick-info-card">
+        <div class="quick-info-icon"><i class="fa-solid fa-shield-dog"></i></div>
+        <div>
+          <h4>Garansi Kesehatan 7 Hari</h4>
+          <p>Jaminan penggantian / penanganan medis jika anakan mengalami kendala.</p>
+        </div>
+      </div>
+      <div class="quick-info-card">
+        <div class="quick-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <h4>Lokasi Kennel &amp; Toko</h4>
+          <p>Jl. Raya Pet Lovers No. 88, Solo Baru, Sukoharjo, Jawa Tengah.</p>
+        </div>
+      </div>
+    </div>
 
-        <!-- KARTU JUDUL FORM -->
-        <div class="gform-card gform-header-card">
-          <span class="gform-badge"><i class="fa-solid fa-shield-heart"></i> Layanan Garansi &amp; Customer Care</span>
-          <h2>Formulir Keluhan Pelanggan &amp; Pengajuan Retur</h2>
-          <p>
-            Formulir resmi <strong>Rumah Puppies &amp; Pets</strong> untuk melaporkan kendala kesehatan anakan (Garansi 7 Hari), ketidaksesuaian pesanan, kendala pengiriman Pet Cargo, maupun keluhan layanan. Tim Customer Care kami memproses setiap laporan maksimal <strong>1&times;24 jam</strong>.
-          </p>
-          <div class="gform-required-note">* Menunjukkan pertanyaan yang wajib diisi</div>
+    <!-- TAB SWITCHER -->
+    <div class="contact-tabs-wrap">
+      <button type="button" class="contact-tab-btn active" data-panel="panel-complaint">
+        <i class="fa-solid fa-file-shield"></i> Formulir Keluhan &amp; Retur
+      </button>
+      <button type="button" class="contact-tab-btn" data-panel="panel-general">
+        <i class="fa-solid fa-envelope-open-text"></i> Pertanyaan Umum &amp; Lokasi
+      </button>
+    </div>
+
+    <!-- PANEL 1: FORMULIR KELUHAN & RETUR (VISUAL PHOTO BREED PICKER) -->
+    <section id="panel-complaint" class="contact-panel active">
+      <div class="gform-shell">
+        <div class="gform-banner">
+          <h2><i class="fa-solid fa-clipboard-check" style="color:#5A3E2B;"></i> Formulir Keluhan, Klaim Garansi &amp; Retur</h2>
+          <p>Isi data di bawah ini dengan lengkap agar tim kami langsung menerbitkan <strong>Nomor Tiket Penanganan</strong>. Semua laporan garansi kesehatan 7 hari dan retur ditangani maksimal 1x24 jam.</p>
+          <div class="gform-badges">
+            <span class="gform-badge"><i class="fa-solid fa-images"></i> Pilih Ras Pakai Foto</span>
+            <span class="gform-badge"><i class="fa-solid fa-ticket"></i> Tiket Otomatis</span>
+            <span class="gform-badge"><i class="fa-solid fa-clock"></i> Respon &lt; 24 Jam</span>
+          </div>
         </div>
 
-        <!-- FORMULIR UTAMA -->
-        <form id="return-form">
-          <!-- Pertanyaan 1: Identitas & Data Transaksi -->
+        <form id="complaint-ticket-form" novalidate>
+          <!-- BAGIAN 1: DATA PELAPOR -->
           <div class="gform-card">
-            <span class="gform-question-title">1. Data Pembeli &amp; Transaksi <span class="req-star">*</span></span>
-            <p class="gform-question-sub">Masukkan data sesuai saat kamu melakukan pemesanan atau adopsi.</p>
+            <div class="gform-step-title">
+              <span class="gform-step-num">1</span> Data Pelapor &amp; Pesanan
+            </div>
+            <p class="gform-step-sub">Masukkan data yang sama saat kamu melakukan pemesanan adopsi.</p>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="rf-name">Nama Lengkap Pembeli <span class="req-star">*</span></label>
-                <input type="text" id="rf-name" class="gform-input" placeholder="Jawaban Anda" required>
+                <label for="tk-name">Nama Lengkap Pemilik <span class="req-star">*</span></label>
+                <input type="text" id="tk-name" placeholder="Nama lengkap sesuai pesanan" required>
               </div>
               <div class="form-group">
-                <label for="rf-phone">Nomor WhatsApp Aktif <span class="req-star">*</span></label>
-                <input type="tel" id="rf-phone" class="gform-input" placeholder="Contoh: 0856xxxx" required>
+                <label for="tk-phone">Nomor WhatsApp Aktif <span class="req-star">*</span></label>
+                <input type="tel" id="tk-phone" placeholder="08xxxxxxxxxx" required>
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="rf-date">Tanggal Adopsi / Pembelian <span class="req-star">*</span></label>
-                <input type="date" id="rf-date" class="gform-input" required>
+                <label for="tk-order-code">Kode Pesanan / No. Invoice (Jika Ada)</label>
+                <input type="text" id="tk-order-code" placeholder="Contoh: RPP-48219">
               </div>
               <div class="form-group">
-                <label for="rf-product">Ras Anjing / Layanan yang Dibeli <span class="req-star">*</span></label>
-                <select id="rf-product" class="gform-select" required>
-                  <option value="">-- Pilih Ras / Layanan --</option>
-                  <optgroup label="Adopsi Anak Anjing">
-                    <option value="Golden Retriever">Golden Retriever</option>
-                    <option value="Toy / American Poodle">Toy / American Poodle</option>
-                    <option value="Pomeranian">Pomeranian</option>
-                    <option value="Welsh Corgi">Welsh Corgi</option>
-                    <option value="American Shepherd">American Shepherd</option>
-                    <option value="Beagle">Beagle</option>
-                    <option value="Shiba Inu">Shiba Inu</option>
-                    <option value="Siberian Husky">Siberian Husky</option>
-                    <option value="French Bulldog">French Bulldog</option>
-                    <option value="Maltese">Maltese</option>
-                    <option value="Samoyed">Samoyed</option>
-                    <option value="Dachshund">Dachshund</option>
-                  </optgroup>
-                  <optgroup label="Layanan Perawatan">
-                    <option value="Layanan Grooming & Spa">Layanan Grooming &amp; Spa</option>
-                    <option value="Layanan Pet Hotel & Penitipan">Layanan Pet Hotel &amp; Penitipan</option>
-                    <option value="Layanan Vaksinasi">Layanan Vaksinasi</option>
-                    <option value="Layanan Basic Puppy Training">Layanan Basic Puppy Training</option>
-                  </optgroup>
+                <label for="tk-date">Tanggal Adopsi / Serah Terima <span class="req-star">*</span></label>
+                <input type="date" id="tk-date" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- BAGIAN 2: PILIH RAS ANJING DENGAN GAMBAR -->
+          <div class="gform-card" id="breed-picker-card">
+            <div class="gform-step-title">
+              <span class="gform-step-num">2</span> Pilih Ras Anjing (Klik Gambar) <span class="req-star">*</span>
+            </div>
+            <p class="gform-step-sub">Klik langsung foto ras anjing yang kamu adopsi atau yang ingin dilaporkan keluhannya.</p>
+
+            <div class="breed-toolbar">
+              <div class="breed-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="breed-search-input" placeholder="Cari cepat nama ras (misal: Golden, Poodle, Corgi)...">
+              </div>
+              <span class="breed-count-info" id="breed-count-info">12 Ras Tersedia</span>
+            </div>
+
+            <!-- Grid kartu foto anjing akan diisi otomatis dari js/data.js -->
+            <div class="breed-visual-grid" id="breed-visual-grid"></div>
+
+            <input type="hidden" id="tk-breed-name" value="">
+            <input type="hidden" id="tk-breed-img" value="">
+
+            <div class="breed-selected-banner" id="breed-selected-banner">
+              <img id="breed-selected-thumb" src="" alt="Ras terpilih">
+              <div style="flex:1;">
+                <small style="display:block;color:#6C5D53;font-weight:700;">Ras Anjing yang Dipilih:</small>
+                <strong id="breed-selected-label" style="color:#3B2718;font-size:1rem;">-</strong>
+              </div>
+              <span style="background:#16A34A;color:#fff;font-size:0.75rem;font-weight:800;padding:4px 10px;border-radius:50px;">
+                <i class="fa-solid fa-check"></i> Dipilih
+              </span>
+            </div>
+
+            <div class="breed-error-msg" id="breed-error-msg">
+              <i class="fa-solid fa-triangle-exclamation"></i> Silakan klik salah satu gambar ras anjing di atas terlebih dahulu.
+            </div>
+          </div>
+
+          <!-- BAGIAN 3: JENIS KELUHAN & DETAIL -->
+          <div class="gform-card">
+            <div class="gform-step-title">
+              <span class="gform-step-num">3</span> Kategori Keluhan &amp; Kronologi
+            </div>
+            <p class="gform-step-sub">Pilih kategori yang paling sesuai agar langsung diteruskan ke bagian terkait.</p>
+
+            <div class="form-group">
+              <label>Jenis Pengajuan <span class="req-star">*</span></label>
+              <div class="choice-grid">
+                <label class="choice-option">
+                  <input type="radio" name="tk-category" value="Klaim Garansi Kesehatan (7 Hari)" checked>
+                  <span>Klaim Garansi Kesehatan</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="tk-category" value="Pengajuan Retur / Tukar Anakan">
+                  <span>Pengajuan Retur / Tukar</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="tk-category" value="Kendala Pengiriman / Pet Cargo">
+                  <span>Kendala Pengiriman Cargo</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="tk-category" value="Keluhan Layanan Grooming / Hotel">
+                  <span>Layanan Grooming / Hotel</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2" style="margin-top:14px;">
+              <div class="form-group">
+                <label for="tk-urgency">Tingkat Urgensi <span class="req-star">*</span></label>
+                <select id="tk-urgency">
+                  <option value="Normal (Respon Standar)">Normal (Respon Standar)</option>
+                  <option value="Mendesak (Butuh Penanganan Hari Ini)">Mendesak (Butuh Penanganan Hari Ini)</option>
+                  <option value="Darurat Kesehatan Anakan">Darurat Kesehatan Anakan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tk-solution">Solusi yang Diharapkan <span class="req-star">*</span></label>
+                <select id="tk-solution">
+                  <option value="Konsultasi & Penanganan Dokter Hewan">Konsultasi &amp; Penanganan Dokter Hewan</option>
+                  <option value="Penggantian / Retur Anakan Baru">Penggantian / Retur Anakan Baru</option>
+                  <option value="Pengembalian Dana (Refund)">Pengembalian Dana (Refund)</option>
+                  <option value="Kompensasi / Perawatan Gratis">Kompensasi / Perawatan Gratis</option>
                 </select>
               </div>
             </div>
 
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="rf-invoice">Nomor Nota / Nama Pengirim Transfer (Opsional)</label>
-              <input type="text" id="rf-invoice" class="gform-input" placeholder="Contoh: INV-2026-01 atau a.n. Budi Santoso">
-            </div>
-          </div>
-
-          <!-- Pertanyaan 2: Jenis Pengajuan (Radio Button) -->
-          <div class="gform-card">
-            <span class="gform-question-title">2. Jenis Keluhan atau Pengajuan Retur <span class="req-star">*</span></span>
-            <p class="gform-question-sub">Pilih satu kategori yang paling sesuai dengan kendala yang dialami.</p>
-
-            <div class="gform-options">
-              <label class="gform-option">
-                <input type="radio" name="rf-type" value="Klaim Garansi Kesehatan (7 Hari)" required>
-                <span>
-                  <strong>Klaim Garansi Kesehatan (7 Hari)</strong>
-                  <small>Anakan sakit, lemas, atau muncul gejala kesehatan dalam masa garansi 7 hari.</small>
-                </span>
-              </label>
-              <label class="gform-option">
-                <input type="radio" name="rf-type" value="Pengajuan Retur / Tukar Anakan">
-                <span>
-                  <strong>Pengajuan Retur / Tukar Anakan</strong>
-                  <small>Ras, jenis kelamin, atau kondisi anakan tidak sesuai dengan kesepakatan awal.</small>
-                </span>
-              </label>
-              <label class="gform-option">
-                <input type="radio" name="rf-type" value="Keluhan Pengiriman / COD / Pet Cargo">
-                <span>
-                  <strong>Keluhan Pengiriman / COD / Pet Cargo</strong>
-                  <small>Pengiriman terlambat, kendala kurir, atau kelengkapan (buku vaksin/pakan) tertinggal.</small>
-                </span>
-              </label>
-              <label class="gform-option">
-                <input type="radio" name="rf-type" value="Keluhan Layanan (Grooming / Pet Hotel / Training)">
-                <span>
-                  <strong>Keluhan Layanan (Grooming / Pet Hotel / Training)</strong>
-                  <small>Hasil perawatan atau fasilitas penitipan tidak sesuai ekspektasi.</small>
-                </span>
-              </label>
-              <label class="gform-option">
-                <input type="radio" name="rf-type" value="Pengajuan Refund (Pengembalian Dana)">
-                <span>
-                  <strong>Pengajuan Refund (Pengembalian Dana)</strong>
-                  <small>Pembatalan pesanan atau pengembalian dana sesuai syarat &amp; ketentuan.</small>
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Pertanyaan 3: Detail Kendala (Checkboxes) -->
-          <div class="gform-card">
-            <span class="gform-question-title">3. Kendala Spesifik yang Ditemukan (Boleh pilih lebih dari satu)</span>
-            <p class="gform-question-sub">Centang poin yang terjadi agar tim kami langsung menyiapkan penanganannya.</p>
-
-            <div class="gform-options">
-              <label class="gform-option">
-                <input type="checkbox" name="rf-issue" value="Anakan lemas / tidak nafsu makan">
-                <span>Anakan terlihat lemas, muntah, diare, atau tidak nafsu makan</span>
-              </label>
-              <label class="gform-option">
-                <input type="checkbox" name="rf-issue" value="Fisik / warna bulu / kelamin tidak sesuai">
-                <span>Fisik, warna bulu, atau jenis kelamin berbeda dari foto/video yang disepakati</span>
-              </label>
-              <label class="gform-option">
-                <input type="checkbox" name="rf-issue" value="Buku vaksin / sample pakan tidak lengkap">
-                <span>Buku vaksin resmi atau bonus sample pakan tidak terbawa</span>
-              </label>
-              <label class="gform-option">
-                <input type="checkbox" name="rf-issue" value="Keterlambatan pengiriman / jadwal COD">
-                <span>Keterlambatan jadwal pengiriman Pet Cargo atau COD</span>
-              </label>
-              <label class="gform-option">
-                <input type="checkbox" name="rf-issue" value="Pelayanan staf kurang memuaskan">
-                <span>Pelayanan admin atau staf di lokasi kurang memuaskan</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Pertanyaan 4: Kronologi & Solusi -->
-          <div class="gform-card">
-            <span class="gform-question-title">4. Uraian Kronologi &amp; Solusi yang Diharapkan <span class="req-star">*</span></span>
-            <p class="gform-question-sub">Ceritakan kronologi singkat kejadian agar kami bisa memproses tanpa banyak tanya.</p>
-
             <div class="form-group">
-              <label for="rf-desc">Kronologi / Alasan Keluhan &amp; Retur <span class="req-star">*</span></label>
-              <textarea id="rf-desc" class="gform-textarea" rows="4" placeholder="Tuliskan detail kejadian, kondisi anakan saat diterima, dll..." required></textarea>
-            </div>
-
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="rf-solution">Solusi yang Diharapkan <span class="req-star">*</span></label>
-              <select id="rf-solution" class="gform-select" required>
-                <option value="">-- Pilih Solusi yang Diinginkan --</option>
-                <option value="Penanganan & Biaya Dokter Ditanggung Garansi Toko">Penanganan &amp; Perawatan Kesehatan (Garansi Toko)</option>
-                <option value="Retur / Tukar dengan Anakan Lain">Retur / Tukar dengan Anakan Pengganti</option>
-                <option value="Pengembalian Dana (Refund)">Pengembalian Dana (Refund)</option>
-                <option value="Kirim Ulang Kelengkapan (Buku Vaksin / Pakan)">Kirim Ulang Kelengkapan (Buku Vaksin / Bonus Pakan)</option>
-                <option value="Perbaikan Layanan / Kompensasi Voucher">Perbaikan Layanan / Kompensasi</option>
-              </select>
+              <label for="tk-detail">Jelaskan Kondisi / Kronologi Keluhan <span class="req-star">*</span></label>
+              <textarea id="tk-detail" rows="4" placeholder="Ceritakan gejala, kondisi anakan saat diterima, atau kendala yang dialami secara singkat dan jelas..." required></textarea>
             </div>
           </div>
 
-          <!-- Pertanyaan 5: Upload Bukti Foto -->
+          <!-- BAGIAN 4: UNGGAH BUKTI -->
           <div class="gform-card">
-            <span class="gform-question-title">5. Unggah Bukti Foto (Opsional, sangat disarankan)</span>
-            <p class="gform-question-sub">Lampirkan foto kondisi anakan, nota/bukti transfer, atau foto kemasan saat diterima.</p>
+            <div class="gform-step-title">
+              <span class="gform-step-num">4</span> Unggah Foto Bukti (Opsional)
+            </div>
+            <p class="gform-step-sub">Lampirkan foto kondisi anakan, buku vaksin, atau bukti penerimaan paket.</p>
 
-            <label class="upload-zone" for="rf-photo" style="display:block;">
-              <i class="fa-solid fa-cloud-arrow-up"></i>
-              <div style="font-weight:700;color:var(--brown-dark);">Klik untuk Pilih Foto Bukti</div>
-              <small style="color:var(--text-muted);">Format JPG, PNG, atau WEBP (maks. 5 MB)</small>
-              <input type="file" id="rf-photo" accept="image/*" style="display:none;">
+            <label class="evidence-upload-zone" for="tk-evidence-file">
+              <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.8rem;color:#5A3E2B;margin-bottom:6px;"></i>
+              <div style="font-weight:800;color:#3B2718;font-size:0.95rem;">Klik untuk pilih foto bukti (JPG / PNG)</div>
+              <small style="color:#6C5D53;">Foto akan ditampilkan sebagai pratinjau sebelum dikirim ke Admin</small>
+              <input type="file" id="tk-evidence-file" accept="image/*" style="display:none;">
             </label>
 
-            <div class="upload-preview" id="upload-preview">
-              <img id="upload-preview-img" src="" alt="Preview Bukti">
+            <div class="evidence-preview" id="tk-evidence-preview">
+              <img id="tk-evidence-img" src="" alt="Preview bukti">
               <div style="flex:1;">
-                <strong id="upload-preview-name" style="display:block;font-size:0.88rem;color:var(--brown-dark);"></strong>
-                <small style="color:#16A34A;font-weight:600;"><i class="fa-solid fa-check-circle"></i> Foto siap dilampirkan</small>
+                <strong id="tk-evidence-name" style="display:block;color:#3B2718;font-size:0.9rem;"></strong>
+                <small style="color:#16A34A;font-weight:700;"><i class="fa-solid fa-circle-check"></i> File siap dilampirkan pada tiket keluhan</small>
               </div>
-              <button type="button" class="btn-clear-form" onclick="clearPhotoPreview()" title="Hapus foto">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
+              <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem;" onclick="clearEvidenceFile()">Hapus</button>
             </div>
           </div>
 
-          <!-- Persetujuan & Tombol Submit -->
-          <div class="gform-card">
-            <label class="gform-option" style="border:none;padding:0;background:transparent;">
-              <input type="checkbox" id="rf-agree" required>
-              <span style="font-size:0.88rem;color:var(--text-muted);">
-                Saya menyatakan data dan kronologi di atas benar adanya, serta bersedia mengikuti prosedur verifikasi garansi/retur <strong>Rumah Puppies &amp; Pets</strong>. <span class="req-star">*</span>
-              </span>
+          <!-- TOMBOL KIRIM -->
+          <div class="gform-card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:10px;font-size:0.86rem;color:#4B3E35;cursor:pointer;">
+              <input type="checkbox" id="tk-agree" required style="width:18px;height:18px;accent-color:#3B2718;">
+              <span>Saya menyatakan data keluhan di atas benar dan sesuai kondisi sebenarnya.</span>
             </label>
-
-            <div class="gform-footer-bar">
-              <button type="submit" class="btn btn-primary">
-                <i class="fa-solid fa-paper-plane"></i> Kirim Pengajuan Keluhan / Retur
-              </button>
-              <button type="button" class="btn-clear-form" onclick="resetReturnForm()">
-                Kosongkan formulir
-              </button>
-            </div>
+            <button type="submit" class="btn btn-primary" style="padding:13px 28px;font-size:0.98rem;">
+              <i class="fa-solid fa-paper-plane"></i> Buat Tiket Keluhan
+            </button>
           </div>
         </form>
 
-        <!-- LAYAR KONFIRMASI SUKSES ALA GOOGLE FORM -->
-        <div class="gform-card gform-header-card gform-success" id="return-success-card">
-          <span class="gform-badge" style="background:#DCFCE7;color:#166534;">
-            <i class="fa-solid fa-circle-check"></i> Laporan Berhasil Dicatat
-          </span>
-          <h2>Terima kasih, pengajuanmu telah diterima!</h2>
-          <p>Simpan kode tiket di bawah ini. Untuk penanganan lebih cepat (terutama jika melampirkan foto/video bukti), klik tombol WhatsApp Customer Care di bawah.</p>
-
-          <div class="ticket-box">
-            <div style="font-size:0.78rem;font-weight:700;color:var(--brown-soft);text-transform:uppercase;">Nomor Tiket Keluhan / Retur</div>
-            <div class="ticket-code" id="res-ticket-code">RPP-RET-0000</div>
-            <div class="ticket-summary" id="res-ticket-summary"></div>
+        <!-- HASIL TIKET KELUHAN -->
+        <div class="ticket-result-card" id="ticket-result-card">
+          <div class="ticket-top-head">
+            <div>
+              <span style="color:#16A34A;font-weight:800;font-size:0.85rem;"><i class="fa-solid fa-circle-check"></i> TIKET BERHASIL DIBUAT</span>
+              <h3 style="font-family:'Fredoka',sans-serif;color:#3B2718;font-size:1.45rem;margin-top:2px;">Ringkasan Laporan Keluhan</h3>
+            </div>
+            <div class="ticket-code-pill" id="res-ticket-id">RPP-KLH-00000</div>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
-            <a href="#" target="_blank" id="res-wa-link" class="btn btn-wa">
-              <i class="fa-brands fa-whatsapp"></i> Konfirmasi &amp; Kirim Bukti Foto ke WA CS
-            </a>
-            <button type="button" class="btn btn-outline" onclick="showReturnFormAgain()">
-              Kirim tanggapan lain
+          <div class="ticket-dog-row">
+            <img id="res-dog-img" src="" alt="Ras yang dilaporkan">
+            <div>
+              <small style="color:#6C5D53;font-weight:700;">Ras Anjing Dilaporkan</small>
+              <h4 id="res-dog-name" style="font-family:'Fredoka',sans-serif;color:#3B2718;font-size:1.15rem;margin:2px 0;">-</h4>
+              <span id="res-category" style="font-size:0.8rem;font-weight:700;color:#92400E;background:#FEF3C7;padding:3px 10px;border-radius:50px;">-</span>
+            </div>
+          </div>
+
+          <div class="ticket-meta-grid">
+            <div class="ticket-meta-item">
+              <small>Nama Pelapor</small>
+              <strong id="res-name">-</strong>
+            </div>
+            <div class="ticket-meta-item">
+              <small>Kode Pesanan / Tgl Adopsi</small>
+              <strong id="res-order">-</strong>
+            </div>
+            <div class="ticket-meta-item">
+              <small>Urgensi</small>
+              <strong id="res-urgency">-</strong>
+            </div>
+            <div class="ticket-meta-item">
+              <small>Solusi Diharapkan</small>
+              <strong id="res-solution">-</strong>
+            </div>
+          </div>
+
+          <p style="font-size:0.88rem;color:#4B3E35;background:#FFFDF7;border:1px solid #E5D7C1;padding:12px 14px;border-radius:10px;margin-bottom:18px;">
+            <strong>Kronologi:</strong> <span id="res-detail">-</span>
+          </p>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-wa" id="btn-send-ticket-wa" style="flex:1;min-width:220px;">
+              <i class="fa-brands fa-whatsapp"></i> Kirim Tiket ke WhatsApp Admin
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetComplaintForm()">
+              <i class="fa-solid fa-rotate-left"></i> Buat Laporan Baru
             </button>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- RIWAYAT TIKET KELUHAN YANG PERNAH DIKIRIM -->
-        <div class="history-wrap" id="ticket-history-section" style="display:none;">
-          <h3 style="font-size:1.15rem;margin-bottom:12px;">
-            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pengajuan Keluhan / Retur Kamu
-          </h3>
-          <div id="ticket-history-list"></div>
+    <!-- PANEL 2: KONTAK UMUM & PETA LOKASI -->
+    <section id="panel-general" class="contact-panel">
+      <div class="general-contact-grid">
+        <div class="contact-card-box">
+          <h3><i class="fa-solid fa-comments" style="color:#5A3E2B;"></i> Kirim Pesan Langsung</h3>
+          <p style="font-size:0.88rem;color:#6C5D53;margin-bottom:18px;">Punya pertanyaan seputar stok anakan, jadwal kunjungan kennel, atau layanan grooming? Kirim pesan langsung ke admin kami.</p>
+
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="c-name">Nama Lengkap</label>
+              <input type="text" id="c-name" placeholder="Masukkan nama lengkap" required>
+            </div>
+            <div class="form-group">
+              <label for="c-phone">Nomor WhatsApp</label>
+              <input type="tel" id="c-phone" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+              <label for="c-topic">Keperluan</label>
+              <select id="c-topic">
+                <option value="Tanya Stok & Harga Anakan">Tanya Stok &amp; Harga Anakan</option>
+                <option value="Jadwal Kunjungan Kennel / COD">Jadwal Kunjungan Kennel / COD</option>
+                <option value="Booking Grooming / Pet Hotel">Booking Grooming / Pet Hotel</option>
+                <option value="Pengiriman Pet Cargo Luar Kota">Pengiriman Pet Cargo Luar Kota</option>
+                <option value="Kerja Sama & Lainnya">Kerja Sama &amp; Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="c-message">Pesan</label>
+              <textarea id="c-message" rows="4" placeholder="Tulis pertanyaan atau pesanmu di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-wa" style="width:100%;">
+              <i class="fa-brands fa-whatsapp"></i> Kirim Pesan ke WhatsApp
+            </button>
+          </form>
         </div>
 
-      </div>
-    </div>
-  </section>
+        <div class="contact-card-box">
+          <h3><i class="fa-solid fa-map-location-dot" style="color:#5A3E2B;"></i> Lokasi Kennel &amp; Jam Buka</h3>
+          <p style="font-size:0.88rem;color:#6C5D53;margin-bottom:14px;">Kunjungi langsung lokasi kami untuk melihat kondisi anak anjing, ruang perawatan, dan berkonsultasi tatap muka.</p>
 
-  <!-- BAGIAN 2: INFORMASI KONTAK, MAPS & PESAN UMUM -->
-  <section class="section">
-    <div class="container contact-grid">
-      <div>
-        <h2 style="margin-bottom:18px;">Informasi Kontak &amp; Lokasi</h2>
-        <div class="contact-info-list">
-          <div class="contact-item">
-            <i class="fa-brands fa-whatsapp"></i>
-            <div>
-              <h4>WhatsApp Resmi (Order &amp; Customer Care)</h4>
-              <p>0856 0002 7984</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <i class="fa-regular fa-clock"></i>
-            <div>
-              <h4>Jam Operasional</h4>
-              <p>Senin – Minggu, 09.00 – 20.00 WIB</p>
-            </div>
-          </div>
-          <div class="contact-item">
-            <i class="fa-solid fa-location-dot"></i>
-            <div>
-              <h4>Alamat Galeri</h4>
-              <p>Jl. Raya Pet Lovers No. 88, Indonesia</p>
-            </div>
-          </div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:0.9rem;color:#3B2718;">
+            <li><i class="fa-solid fa-location-dot" style="width:20px;color:#8A6B52;"></i> Jl. Raya Pet Lovers No. 88, Solo Baru, Sukoharjo</li>
+            <li><i class="fa-regular fa-clock" style="width:20px;color:#8A6B52;"></i> Senin – Minggu: 09.00 – 20.00 WIB</li>
+            <li><i class="fa-solid fa-envelope" style="width:20px;color:#8A6B52;"></i> care@rumahpuppiespets.id</li>
+          </ul>
+
+          <iframe
+            class="map-frame"
+            title="Lokasi Rumah Puppies & Pets"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Solo+Baru,+Sukoharjo&output=embed">
+          </iframe>
         </div>
-
-        <iframe
-          title="Lokasi Rumah Puppies"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3954.8!2d110.8!3d-7.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMzYnMDAuMCJTIDExMMKwNDgnMDAuMCJF!5e0!3m2!1sid!2sid!4v1700000000000"
-          width="100%"
-          height="210"
-          style="border:1.5px solid #D4C2A5;border-radius:14px;"
-          allowfullscreen=""
-          loading="lazy">
-        </iframe>
       </div>
-
-      <div class="contact-form">
-        <h2 style="margin-bottom:6px;">Pertanyaan Umum / Kunjungan</h2>
-        <p style="font-size:0.9rem;color:#6C5D53;margin-bottom:20px;">Untuk tanya jadwal kunjungan, stok ras, atau kerja sama, isi form singkat ini.</p>
-
-        <form id="contact-form">
-          <div class="form-group">
-            <label for="c-name">Nama Lengkap</label>
-            <input type="text" id="c-name" placeholder="Masukkan nama kamu" required>
-          </div>
-          <div class="form-group">
-            <label for="c-phone">Nomor WhatsApp</label>
-            <input type="tel" id="c-phone" placeholder="Contoh: 0812xxxx" required>
-          </div>
-          <div class="form-group">
-            <label for="c-topic">Topik / Keperluan</label>
-            <select id="c-topic">
-              <option value="Adopsi Anak Anjing">Adopsi Anak Anjing</option>
-              <option value="Booking Grooming / Pet Hotel">Booking Grooming / Pet Hotel</option>
-              <option value="Jadwal Kunjungan ke Lokasi">Jadwal Kunjungan ke Lokasi</option>
-              <option value="Konsultasi Pemilihan Ras">Konsultasi Pemilihan Ras</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="c-message">Pesan / Ras yang Diminati</label>
-            <textarea id="c-message" rows="4" placeholder="Tulis ras anjing yang dicari atau pertanyaanmu..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-wa" style="width:100%;">
-            <i class="fa-brands fa-whatsapp"></i> Kirim Pesan via WhatsApp
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <div id="footer-placeholder"></div>
 
   <script src="js/data.js"></script>
   <script src="js/script.js"></script>
   <script>
-    const TICKET_STORAGE_KEY = "rp_return_tickets_v1";
-    let uploadedPhotoName = "Tidak ada lampiran";
+    (function () {
+      let selectedBreed = null;
+      let uploadedFileName = "";
+      let lastTicketWAMessage = "";
 
-    // Preview upload foto bukti
-    const photoInput = document.getElementById("rf-photo");
-    if (photoInput) {
-      photoInput.addEventListener("change", (e) => {
+      const OTHER_BREED_SVG =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+            <rect width="240" height="180" fill="#FEF9E1"/>
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#3B2718" font-family="sans-serif" font-size="18" font-weight="bold">Lainnya</text>
+          </svg>`
+        );
+
+      // Tab switcher
+      document.querySelectorAll(".contact-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-panel");
+          document.querySelectorAll(".contact-tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".contact-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(targetId)?.classList.add("active");
+        });
+      });
+
+      // Ambil daftar ras dari DOGS_DATA (js/data.js)
+      function getBreedOptions() {
+        const list = (typeof DOGS_DATA !== "undefined" && Array.isArray(DOGS_DATA))
+          ? DOGS_DATA.map((dog) => ({
+              id: String(dog.id),
+              name: dog.name,
+              image: dog.image,
+              isOther: false
+            }))
+          : [];
+
+        list.push({
+          id: "other",
+          name: "Lainnya / Layanan",
+          image: OTHER_BREED_SVG,
+          isOther: true
+        });
+        return list;
+      }
+
+      const allBreeds = getBreedOptions();
+
+      function renderBreedGrid(query = "") {
+        const grid = document.getElementById("breed-visual-grid");
+        const countEl = document.getElementById("breed-count-info");
+        if (!grid) return;
+
+        const keyword = query.trim().toLowerCase();
+        const filtered = allBreeds.filter((item) =>
+          item.name.toLowerCase().includes(keyword) || (item.isOther && !keyword)
+        );
+
+        if (countEl) {
+          const dogCount = filtered.filter((i) => !i.isOther).length;
+          countEl.textContent = `${dogCount} Ras Ditampilkan`;
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#6C5D53;padding:24px;">Ras tidak ditemukan. Coba kata kunci lain atau pilih <strong>Lainnya</strong>.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((item) => {
+            const isSelected = selectedBreed && selectedBreed.id === item.id;
+            const visualPart = item.isOther
+              ? `<div class="breed-other-icon"><i class="fa-solid fa-paw"></i></div>`
+              : `<img src="${item.image}" alt="${item.name}" loading="lazy" onerror="typeof handleImgError === 'function' ? handleImgError(this, '${item.name.replace(/'/g, "")}') : null">`;
+
+            return `
+              <button type="button" class="breed-option-card ${isSelected ? "selected" : ""}" data-breed-id="${item.id}">
+                <span class="breed-check-badge"><i class="fa-solid fa-check"></i></span>
+                <div class="breed-thumb-wrap">${visualPart}</div>
+                <span class="breed-option-name">${item.name}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll(".breed-option-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const id = card.getAttribute("data-breed-id");
+            selectBreed(id);
+          });
+        });
+      }
+
+      function selectBreed(id) {
+        const found = allBreeds.find((b) => b.id === id);
+        if (!found) return;
+        selectedBreed = found;
+
+        document.getElementById("tk-breed-name").value = found.name;
+        document.getElementById("tk-breed-img").value = found.image;
+
+        document.getElementById("breed-selected-thumb").src = found.image;
+        document.getElementById("breed-selected-label").textContent = found.name;
+        document.getElementById("breed-selected-banner").classList.add("show");
+        document.getElementById("breed-error-msg").classList.remove("show");
+        document.getElementById("breed-picker-card").classList.remove("has-error");
+
+        document.querySelectorAll(".breed-option-card").forEach((card) => {
+          card.classList.toggle("selected", card.getAttribute("data-breed-id") === id);
+        });
+      }
+
+      // Live search ras anjing
+      document.getElementById("breed-search-input")?.addEventListener("input", (e) => {
+        renderBreedGrid(e.target.value);
+      });
+
+      // Upload foto bukti + preview
+      const evidenceInput = document.getElementById("tk-evidence-file");
+      evidenceInput?.addEventListener("change", (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        uploadedPhotoName = file.name;
+        uploadedFileName = file.name;
         const reader = new FileReader();
         reader.onload = (ev) => {
-          document.getElementById("upload-preview-img").src = ev.target.result;
-          document.getElementById("upload-preview-name").textContent = file.name;
-          document.getElementById("upload-preview").style.display = "flex";
+          document.getElementById("tk-evidence-img").src = ev.target.result;
+          document.getElementById("tk-evidence-name").textContent = file.name;
+          document.getElementById("tk-evidence-preview").classList.add("show");
         };
         reader.readAsDataURL(file);
       });
-    }
 
-    function clearPhotoPreview() {
-      if (photoInput) photoInput.value = "";
-      uploadedPhotoName = "Tidak ada lampiran";
-      document.getElementById("upload-preview").style.display = "none";
-    }
+      window.clearEvidenceFile = function () {
+        uploadedFileName = "";
+        if (evidenceInput) evidenceInput.value = "";
+        document.getElementById("tk-evidence-preview").classList.remove("show");
+      };
 
-    function resetReturnForm() {
-      document.getElementById("return-form").reset();
-      clearPhotoPreview();
-    }
-
-    function showReturnFormAgain() {
-      resetReturnForm();
-      document.getElementById("return-success-card").style.display = "none";
-      document.getElementById("return-form").style.display = "block";
-      document.getElementById("form-keluhan-retur").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function getSavedTickets() {
-      try {
-        return JSON.parse(localStorage.getItem(TICKET_STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function renderTicketHistory() {
-      const tickets = getSavedTickets();
-      const section = document.getElementById("ticket-history-section");
-      const list = document.getElementById("ticket-history-list");
-      if (!section || !list) return;
-
-      if (tickets.length === 0) {
-        section.style.display = "none";
-        return;
-      }
-
-      section.style.display = "block";
-      list.innerHTML = tickets
-        .slice(0, 5)
-        .map(
-          (t) => `
-          <div class="history-item">
-            <div>
-              <strong style="color:var(--brown-dark);">${t.code}</strong>
-              <span style="font-size:0.84rem;color:var(--text-muted);margin-left:6px;">(${t.submittedAt})</span>
-              <div style="font-size:0.86rem;margin-top:3px;">
-                ${t.type} &bull; <strong>${t.product}</strong>
-              </div>
-              <div style="font-size:0.8rem;color:var(--text-muted);">Solusi diminta: ${t.solution}</div>
-            </div>
-            <span class="status-pill"><i class="fa-regular fa-clock"></i> Menunggu Verifikasi CS</span>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    // Submit Formulir Keluhan & Retur
-    const returnForm = document.getElementById("return-form");
-    if (returnForm) {
-      returnForm.addEventListener("submit", (e) => {
+      // Submit Form Keluhan
+      document.getElementById("complaint-ticket-form")?.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        const name = document.getElementById("rf-name").value.trim();
-        const phone = document.getElementById("rf-phone").value.trim();
-        const buyDate = document.getElementById("rf-date").value;
-        const product = document.getElementById("rf-product").value;
-        const invoice = document.getElementById("rf-invoice").value.trim() || "-";
-        const typeEl = document.querySelector('input[name="rf-type"]:checked');
-        const type = typeEl ? typeEl.value : "-";
-        const checkedIssues = Array.from(document.querySelectorAll('input[name="rf-issue"]:checked')).map(
-          (el) => el.value
-        );
-        const issuesText = checkedIssues.length > 0 ? checkedIssues.join(", ") : "-";
-        const desc = document.getElementById("rf-desc").value.trim();
-        const solution = document.getElementById("rf-solution").value;
+        const name = document.getElementById("tk-name").value.trim();
+        const phone = document.getElementById("tk-phone").value.trim();
+        const orderCode = document.getElementById("tk-order-code").value.trim() || "Tidak dicantumkan";
+        const adoptDate = document.getElementById("tk-date").value;
+        const detail = document.getElementById("tk-detail").value.trim();
+        const agree = document.getElementById("tk-agree").checked;
 
-        const randomNum = Math.floor(1000 + Math.random() * 9000);
-        const ticketCode = `RPP-RET-${randomNum}`;
-        const submittedAt = new Date().toLocaleDateString("id-ID", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-
-        // Simpan ke riwayat browser
-        const tickets = getSavedTickets();
-        tickets.unshift({ code: ticketCode, name, product, type, solution, submittedAt });
-        localStorage.setItem(TICKET_STORAGE_KEY, JSON.stringify(tickets));
-
-        // Format pesan WhatsApp CS lengkap
-        const waMsg =
-          `*LAPORAN KELUHAN & PENGAJUAN RETUR — RUMAH PUPPIES & PETS*\n` +
-          `No. Tiket: *${ticketCode}*\n` +
-          `------------------------------------\n` +
-          `• Nama Pembeli: ${name}\n` +
-          `• No. WA: ${phone}\n` +
-          `• Tanggal Pembelian: ${buyDate}\n` +
-          `• Produk/Layanan: ${product}\n` +
-          `• No. Nota/Transfer: ${invoice}\n` +
-          `• Jenis Pengajuan: ${type}\n` +
-          `• Kendala Spesifik: ${issuesText}\n` +
-          `• Kronologi: ${desc}\n` +
-          `• Solusi Diharapkan: ${solution}\n` +
-          `• Lampiran Foto: ${uploadedPhotoName}\n` +
-          `------------------------------------\n` +
-          `Mohon bantuannya untuk verifikasi tiket ini ya, Admin.`;
-
-        // Tampilkan layar konfirmasi ala Google Form
-        document.getElementById("res-ticket-code").textContent = ticketCode;
-        document.getElementById("res-ticket-summary").innerHTML = `
-          <div><strong>Pembeli:</strong> ${name} (${phone})</div>
-          <div><strong>Produk/Layanan:</strong> ${product} (Tgl beli: ${buyDate})</div>
-          <div><strong>Jenis Pengajuan:</strong> ${type}</div>
-          <div><strong>Solusi Diminta:</strong> ${solution}</div>
-          <div><strong>Bukti Foto:</strong> ${uploadedPhotoName}</div>
-        `;
-        document.getElementById("res-wa-link").href = getWALink(waMsg);
-
-        returnForm.style.display = "none";
-        document.getElementById("return-success-card").style.display = "block";
-        renderTicketHistory();
-        if (typeof showToast === "function") {
-          showToast(`Tiket ${ticketCode} berhasil dibuat!`);
+        if (!selectedBreed) {
+          document.getElementById("breed-error-msg").classList.add("show");
+          const card = document.getElementById("breed-picker-card");
+          card.classList.add("has-error");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
         }
-        document.getElementById("form-keluhan-retur").scrollIntoView({ behavior: "smooth" });
-      });
-    }
 
-    document.addEventListener("DOMContentLoaded", renderTicketHistory);
+        if (!name || !phone || !adoptDate || !detail) {
+          if (typeof showToast === "function") {
+            showToast("Mohon lengkapi semua kolom bertanda bintang (*)");
+          } else {
+            alert("Mohon lengkapi semua kolom bertanda bintang (*)");
+          }
+          return;
+        }
+
+        if (!agree) {
+          if (typeof showToast === "function") {
+            showToast("Centang pernyataan kebenaran data terlebih dahulu");
+          } else {
+            alert("Centang pernyataan kebenaran data terlebih dahulu");
+          }
+          return;
+        }
+
+        const category = document.querySelector('input[name="tk-category"]:checked')?.value || "Keluhan Umum";
+        const urgency = document.getElementById("tk-urgency").value;
+        const solution = document.getElementById("tk-solution").value;
+        const ticketId = "RPP-KLH-" + Math.floor(10000 + Math.random() * 90000);
+
+        document.getElementById("res-ticket-id").textContent = ticketId;
+        document.getElementById("res-dog-img").src = selectedBreed.image;
+        document.getElementById("res-dog-name").textContent = selectedBreed.name;
+        document.getElementById("res-category").textContent = category;
+        document.getElementById("res-name").textContent = `${name} (${phone})`;
+        document.getElementById("res-order").textContent = `${orderCode} • ${adoptDate}`;
+        document.getElementById("res-urgency").textContent = urgency;
+        document.getElementById("res-solution").textContent = solution;
+        document.getElementById("res-detail").textContent = detail;
+
+        const evidenceInfo = uploadedFileName
+          ? `${uploadedFileName} (akan dilampirkan di chat ini)`
+          : "Tidak ada lampiran foto";
+
+        lastTicketWAMessage =
+          `*TIKET KELUHAN & RETUR — RUMAH PUPPIES & PETS*\n` +
+          `No. Tiket: *${ticketId}*\n` +
+          `------------------------------------\n` +
+          `• Nama Pelapor: ${name}\n` +
+          `• No. WhatsApp: ${phone}\n` +
+          `• Kode Pesanan: ${orderCode}\n` +
+          `• Tanggal Adopsi: ${adoptDate}\n` +
+          `• Ras Anjing: *${selectedBreed.name}*\n` +
+          `------------------------------------\n` +
+          `• Kategori: ${category}\n` +
+          `• Urgensi: ${urgency}\n` +
+          `• Solusi Diharapkan: ${solution}\n` +
+          `• Bukti Foto: ${evidenceInfo}\n` +
+          `• Kronologi: ${detail}\n` +
+          `------------------------------------\n` +
+          `Mohon bantuannya untuk tindak lanjut tiket *${ticketId}*, Admin.`;
+
+        document.getElementById("complaint-ticket-form").style.display = "none";
+        const resultCard = document.getElementById("ticket-result-card");
+        resultCard.classList.add("show");
+        resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        if (typeof showToast === "function") {
+          showToast(`Tiket ${ticketId} berhasil dibuat!`);
+        }
+      });
+
+      document.getElementById("btn-send-ticket-wa")?.addEventListener("click", () => {
+        if (!lastTicketWAMessage) return;
+        const url = typeof getWALink === "function"
+          ? getWALink(lastTicketWAMessage)
+          : `https://wa.me/${typeof WA_NUMBER !== "undefined" ? WA_NUMBER : "6281234567890"}?text=${encodeURIComponent(lastTicketWAMessage)}`;
+        window.open(url, "_blank");
+      });
+
+      window.resetComplaintForm = function () {
+        document.getElementById("complaint-ticket-form").reset();
+        document.getElementById("complaint-ticket-form").style.display = "block";
+        document.getElementById("ticket-result-card").classList.remove("show");
+        selectedBreed = null;
+        document.getElementById("breed-selected-banner").classList.remove("show");
+        window.clearEvidenceFile();
+        renderBreedGrid("");
+      };
+
+      renderBreedGrid();
+    })();
   </script>
 </body>
 </html>
